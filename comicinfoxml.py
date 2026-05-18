@@ -185,7 +185,10 @@ class ComicInfoXml:
 
         assign('Publisher', md.publisher)
         assign('Imprint', md.imprint)
-        assign('Genre', md.genre)
+        if md.genre:
+            assign('Genre', md.genre)
+        elif md.tags:
+            assign('Genre', md.tags)
         if md.tags:
             assign('Tags', md.tags)
         assign('Web', md.webLink)
